@@ -18,6 +18,7 @@ service cloud.firestore {
         && lesson in ['24','25']
         && request.resource.data.score is int
         && request.resource.data.score >= 0 && request.resource.data.score <= 10
+        && (!('studentClass' in request.resource.data) || (request.resource.data.studentClass is string && request.resource.data.studentClass.size() <= 24))
         && (!('studentName' in request.resource.data) ||
            request.resource.data.studentName == request.auth.token.name);
     }
