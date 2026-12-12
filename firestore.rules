@@ -1,12 +1,25 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isTeacher() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/teachers/$(request.auth.uid))
+        && get(/databases/$(database)/documents/teachers/$(request.auth.uid)).data.active == true;
+    }
+    match /teachers/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+    match /{path=**}/lessons/{lesson} {
+      allow read: if isTeacher();
+    }
     match /users/{uid}/lessons/{lesson} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
         && lesson in ['24','25']
         && request.resource.data.score is int
-        && request.resource.data.score >= 0 && request.resource.data.score <= 10;
+        && request.resource.data.score >= 0 && request.resource.data.score <= 10
+        && (!('studentName' in request.resource.data) ||
+           request.resource.data.studentName == request.auth.token.name);
     }
   }
 }
