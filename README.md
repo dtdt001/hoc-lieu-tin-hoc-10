@@ -4,6 +4,10 @@
 
 Học liệu số tương tác phục vụ tự học, củng cố và vận dụng kiến thức sau tiết học môn Tin học 10, bộ sách **Kết nối tri thức với cuộc sống**, Bài 24–25 (SGK trang 119–126).
 
+## Kho học liệu công khai
+
+Trang chủ hỗ trợ tìm kiếm và lọc học liệu theo khối lớp. Giáo viên được cấp quyền có thể thêm, sửa, ẩn hoặc xóa học liệu bổ sung qua **[Quản lý kho học liệu](https://dtdt001.github.io/hoc-lieu-tin-hoc-10/library-admin.html)**. Hỗ trợ liên kết HTTPS và HTML độc lập tối đa 350 KB; HTML được lưu trong Firestore, hiển thị trong iframe cách ly. Không tải dữ liệu học sinh lên kho công khai. Cần áp dụng Firestore Rules mới để bật tính năng. Học liệu bổ sung chưa tự tích hợp chấm điểm và đồng bộ tiến độ String Lab.
+
 ## Truy cập nhanh
 
 | Sản phẩm | Học trực tuyến | Bản ngoại tuyến |
