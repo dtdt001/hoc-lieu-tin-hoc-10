@@ -8,6 +8,10 @@ Học liệu số tương tác phục vụ tự học, củng cố và vận d�
 
 Trang chủ hỗ trợ tìm kiếm và lọc học liệu theo khối lớp. Giáo viên được cấp quyền có thể thêm, sửa, ẩn hoặc xóa học liệu bổ sung qua **[Quản lý kho học liệu](https://dtdt001.github.io/hoc-lieu-tin-hoc-10/library-admin.html)**. Hỗ trợ liên kết HTTPS và HTML độc lập tối đa 350 KB; HTML được lưu trong Firestore, hiển thị trong iframe cách ly. Không tải dữ liệu học sinh lên kho công khai. Cần áp dụng Firestore Rules mới để bật tính năng. Học liệu bổ sung chưa tự tích hợp chấm điểm và đồng bộ tiến độ String Lab.
 
+## QR giao học liệu theo giáo viên
+
+Mỗi tài khoản giáo viên đã được cấp quyền có một QR và liên kết cố định tại [Không gian giáo viên](https://dtdt001.github.io/hoc-lieu-tin-hoc-10/teacher.html). Học sinh mở liên kết có tham số teacher, đăng nhập Google và học Bài 24 hoặc 25; kết quả được lưu riêng tại teachers/{teacherUID}/results/{studentUID}_{lesson}. Giáo viên chỉ đọc kết quả của mình. Học liệu bổ sung chưa tích hợp chấm điểm; tiến độ cũ không tự gán cho giáo viên. Cần áp dụng Rules mới và kiểm thử thực tế.
+
 ## Truy cập nhanh
 
 | Sản phẩm | Học trực tuyến | Bản ngoại tuyến |
