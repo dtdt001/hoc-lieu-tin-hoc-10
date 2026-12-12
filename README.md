@@ -4,6 +4,10 @@
 
 Kho học liệu mở rộng cho các khối 10, 11, 12. Học liệu hiện có phục vụ tự học, củng cố và vận dụng kiến thức sau tiết học môn Tin học 10, bộ sách **Kết nối tri thức với cuộc sống**, Bài 24–25 (SGK trang 119–126).
 
+## Thêm học liệu mới
+
+**[+ Đăng tải file HTML](https://dtdt001.github.io/hoc-lieu-tin-hoc-10/library-admin.html#form)** — đăng nhập giáo viên, chọn file HTML độc lập tối đa 350 KB, xem thử, điền thông tin rồi chọn Công khai hoặc Bản nháp. Chỉ giáo viên được cấp quyền mới có thể đăng tải. Cần áp dụng Firestore Rules hiện hành.
+
 ## Kho học liệu công khai
 
 Trang chủ hỗ trợ tìm kiếm và lọc học liệu theo khối lớp. Giáo viên được cấp quyền có thể thêm, sửa, ẩn hoặc xóa học liệu bổ sung qua **[Quản lý kho học liệu](https://dtdt001.github.io/hoc-lieu-tin-hoc-10/library-admin.html)**. Hỗ trợ liên kết HTTPS và HTML độc lập tối đa 350 KB; HTML được lưu trong Firestore, hiển thị trong iframe cách ly. Không tải dữ liệu học sinh lên kho công khai. Cần áp dụng Firestore Rules mới để bật tính năng. Học liệu bổ sung chưa tự tích hợp chấm điểm và đồng bộ tiến độ Informatics Hub.
