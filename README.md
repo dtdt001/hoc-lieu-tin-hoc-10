@@ -99,3 +99,10 @@ window.parent.postMessage({type:'INFORMATICS_HUB_PROGRESS',version:1,progress:50
 - Trang cha gửi INFORMATICS_HUB_INIT kèm version, progress, score, done khi tải; học liệu tự phục hồi trạng thái tương ứng. INFORMATICS_HUB_SAVED xác nhận sau khi Firestore lưu thành công.
 - Chỉ nhận thông điệp từ iframe học liệu hiện tại. Không gửi mã cá nhân, UID, Firebase config hoặc thông tin học sinh vào iframe. HTML phải độc lập, không yêu cầu mạng ngoài.
 - Đây là điểm tự đánh giá phía máy khách, không dùng làm điểm thi chính thức. Không tự chuyển đổi học liệu cũ. Cần Publish Rules mới và kiểm thử thực tế.
+
+## Quản lý danh sách và phiên bản (V2)
+
+- Quản lý lớp: nhập CSV/TSV hoặc .xlsx tối đa 5 MB, đọc trang tính đầu tiên ngay trên trình duyệt, xác nhận danh sách trước khi lưu. Không hỗ trợ .xls hoặc workbook mã hóa. Trình duyệt cần hỗ trợ DecompressionStream deflate-raw để đọc XLSX nén.
+- Mỗi lần sửa hoặc ẩn học liệu bổ sung, lưu bản trước đó tại `resources/{id}/versions/{vid}` trong cùng transaction. Chỉ chủ sở hữu đọc lịch sử; bản lưu không chỉnh sửa. Có thể khôi phục 50 phiên bản gần nhất hoặc nhân bản thành bản nháp riêng.
+- Lượt giao tham chiếu học liệu hiện hành, chưa khóa theo phiên bản. Sửa/khôi phục ảnh hưởng nội dung của lượt giao cũ; ẩn học liệu khiến lượt giao không mở được. Nên nhân bản khi cần giữ nội dung cũ cho học sinh.
+- Cần Publish Firestore Rules mới để sửa/khôi phục học liệu có lịch sử. Chưa kiểm thử Firestore Emulator hoặc tài khoản thực tế.
