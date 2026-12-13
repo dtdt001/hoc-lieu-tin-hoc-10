@@ -32,3 +32,13 @@ export async function setupTeacherProfile(auth,db,user){
  if(!valid(profile)){const p=await edit(true);if(!p)return null;}
  return profile;
 }
+export async function ensureTeacherAccount(auth,db,user){
+ const ref=doc(db,'teachers',user.uid);
+ const snap=await getDoc(ref);
+ if(auth.currentUser?.uid!==user.uid)return false;
+ if(snap.exists())return snap.data().active===true;
+ if(!confirm('Đăng ký không gian giáo viên bằng tài khoản Google này? Bạn chỉ được quản lý lớp, kết quả và học liệu của chính mình.'))return false;
+ try{await setDoc(ref,{active:true,createdAt:serverTimestamp()});}
+ catch(err){const current=await getDoc(ref);if(current.data()?.active!==true)throw err;}
+ return auth.currentUser?.uid===user.uid;
+}
