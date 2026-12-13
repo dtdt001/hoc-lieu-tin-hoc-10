@@ -1,4 +1,4 @@
-import {setupAssignments,stopAssignments} from './assignments.js?v=6';
+import {setupAssignments,stopAssignments} from './assignments.js?v=7';
 import {setupTeacherProfile,clearTeacherProfile,ensureTeacherAccount} from './teacher-profile.js?v=2';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
