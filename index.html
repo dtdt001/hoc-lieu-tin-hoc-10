@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Informatics Hub – Kho học liệu Tin học</title>
-  <link rel="stylesheet" href="theme.css?v=4">
+  <link rel="stylesheet" href="theme.css?v=5">
 </head>
 <body class="catalog">
   <header class="site-header">
@@ -17,22 +17,20 @@
     </nav>
   </header>
   <main>
-    <section class="intro">
+    <section class="hero catalog-hero">
       <div>
-        <p class="overline">Môn Tin học · THPT</p>
+        <small>KHO HỌC LIỆU · TIN HỌC THPT</small>
         <h1>Kho học liệu Tin học</h1>
         <p>Học liệu dùng để ôn tập, thực hành và tự học. Các em có thể mở bài trực tiếp trên trình duyệt hoặc tải về máy để sử dụng khi cần.</p>
       </div>
-      <div class="intro-code" aria-hidden="true"><span>Python</span><pre><b>s</b> = "Tin học"
-print(len(s))</pre><div class="code-result">7</div></div>
+      
     </section>
-    <section class="note" style="margin:0 0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><strong>Giáo viên giao bài qua mã QR hoặc liên kết</strong><p style="margin:4px 0 0">Đăng nhập Google để đăng ký không gian giáo viên, tạo lớp và giao học liệu.</p></div><a href="teacher.html" class="primary" style="padding:10px 15px;border-radius:7px;text-decoration:none">Đăng nhập / Đăng ký giáo viên</a></section>
-    <p><a href="join.html" style="font-weight:650;color:#2255a4">Học sinh: nhập mã tham gia bài được giao</a></p><section class="catalog-search" aria-label="Tìm và lọc học liệu">
+    <div class="catalog-quick"><a class="primary" href="join.html">Nhập mã tham gia</a><a href="library-admin.html#form">+ Thêm học liệu</a><a href="teacher.html#overview">Không gian giáo viên</a></div><section class="catalog-search" aria-label="Tìm và lọc học liệu">
       <div><label for="librarySearch">Tìm học liệu</label><input id="librarySearch" type="search" placeholder="Nhập tên bài hoặc chủ đề"></div>
       <div><label for="libraryGrade">Khối lớp</label><select id="libraryGrade"><option value="">Tất cả khối</option><option value="10">Lớp 10</option><option value="11">Lớp 11</option><option value="12">Lớp 12</option><option value="Khác">Khác</option></select></div>
       <p id="libraryStatus" role="status">Đang tải danh sách học liệu…</p>
     </section>
-    <div class="section-heading"><h2>Học liệu hiện có</h2><span>Tin học 10 · Kết nối tri thức</span></div>
+    <div class="section-heading"><h2>Học liệu hiện có</h2><span>Học liệu gốc · Tin học 10</span></div>
     <div class="grid">
       <article class="lesson" data-base="0">
         <div class="lesson-top"><span class="lesson-number">24</span><div><div class="eyebrow">Lớp 10 · Bài 24</div><h2>Xâu kí tự</h2></div></div>
@@ -50,10 +48,10 @@ print(len(s))</pre><div class="code-result">7</div></div>
     <div class="section-heading"><h2>Học liệu bổ sung</h2><a href="library-admin.html#form">Thêm học liệu mới</a></div>
     <p id="libraryCount" class="muted"></p>
     <div class="grid" id="extraResources"></div>
-    <section class="usage"><h2>Lưu ý khi sử dụng</h2><div><strong>Học trực tuyến</strong><p>Tự học lưu tiến độ trên trình duyệt. Để gửi kết quả cho giáo viên, quét QR hoặc nhập mã tham gia, lớp và STT. Không cần đăng nhập Google.</p></div><div><strong>Học ngoại tuyến</strong><p>Tải tệp HTML và mở bằng trình duyệt. Có thể xuất tệp tiến độ JSON để sao lưu, sau đó nhập lại khi học trực tuyến.</p></div><p class="muted">Học liệu bổ sung chưa tự đồng bộ điểm. Kết quả tự đánh giá chỉ dùng để tham khảo.</p></section>
+    <section class="usage"><h2>Lưu ý khi sử dụng</h2><div><strong>Học trực tuyến</strong><p>Tự học lưu tiến độ trên trình duyệt. Để gửi kết quả cho giáo viên, quét QR hoặc nhập mã tham gia, lớp và STT. Không cần đăng nhập Google.</p></div><div><strong>Học ngoại tuyến</strong><p>Tải tệp HTML và mở bằng trình duyệt. Có thể xuất tệp tiến độ JSON để sao lưu, sau đó nhập lại khi học trực tuyến.</p></div><p class="muted">HTML tương thích Hub v1 hỗ trợ đồng bộ tiến độ và điểm; HTML thường và liên kết dùng tự báo hoàn thành. Kết quả tự đánh giá chỉ dùng để tham khảo.</p></section>
   </main>
   <footer><strong>Informatics Hub</strong><span>Học liệu phục vụ dạy và học môn Tin học.</span></footer>
-  <script src="teacher-context.js?v=8"></script><script src="hub-nav.js?v=7"></script>
+  <script src="teacher-context.js?v=8"></script><script src="hub-nav.js?v=8"></script>
   <script type="module" src="library.js?v=4"></script>
 </body>
 </html>
