@@ -80,13 +80,16 @@ service cloud.firestore {
       allow get: if request.auth != null && (resource.data.active == true || owner());
       allow list: if owner();
       allow create: if isTeacher() && code.matches('[A-F0-9]{16}')
-        && request.resource.data.keys().hasOnly(['teacherUid','className','size','lesson','active','createdAt'])
+        && request.resource.data.keys().hasOnly(['teacherUid','className','size','lesson','active','createdAt','resourceId','resourceTitle'])
         && request.resource.data.teacherUid == request.auth.uid
         && request.resource.data.className is string
         && request.resource.data.className.matches('[A-Z0-9 -]{1,24}')
         && request.resource.data.size is int && request.resource.data.size >= 1 && request.resource.data.size <= 999
         && get(/databases/$(database)/documents/teachers/$(request.auth.uid)/classes/$(request.resource.data.className)).data.size == request.resource.data.size
-        && request.resource.data.lesson in [24,25] && request.resource.data.active == true
+        && (request.resource.data.lesson in [24,25] || (request.resource.data.lesson == 0
+          && request.resource.data.resourceId is string && request.resource.data.resourceId.matches('[-A-Za-z0-9_]{1,100}')
+          && get(/databases/$(database)/documents/resources/$(request.resource.data.resourceId)).data.published == true
+          && request.resource.data.resourceTitle == get(/databases/$(database)/documents/resources/$(request.resource.data.resourceId)).data.title)) && request.resource.data.active == true
         && request.resource.data.createdAt == request.time;
       allow update: if owner() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active']) && request.resource.data.active is bool;
       match /students/{stt} {
@@ -109,7 +112,8 @@ service cloud.firestore {
             && d.qi is int && d.qi >= 0 && d.qi <= 99
             && d.answers is map && d.answers.size() <= 100
             && (d.bestScore == null || (d.bestScore is int && d.bestScore >= 0 && d.bestScore <= 10))
-            && d.lastSaved is string && d.lastSaved.size() <= 40;
+            && d.lastSaved is string && d.lastSaved.size() <= 40
+            && (task().lesson != 0 || (d.completed.size() == 0 && d.score == 0 && d.bestScore == null && d.attempts <= 1));
         }
         allow get: if taskOwner() || ownRecord() || (openTask() && !exists(/databases/$(database)/documents/assignments/$(code)/students/$(stt)));
         allow list: if taskOwner();
