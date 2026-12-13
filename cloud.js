@@ -1,6 +1,7 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+if(new URLSearchParams(location.search).has('assignment')){import('./assignment-cloud.js?v=1');}else{
 const app=initializeApp({apiKey:'AIzaSyBiOgF0o97NPdDBcI7gSkFb-PtTbPNrR-0',authDomain:'hoclieutinhoc10.firebaseapp.com',projectId:'hoclieutinhoc10',storageBucket:'hoclieutinhoc10.firebasestorage.app',messagingSenderId:'265998520871',appId:'1:265998520871:web:7989ca66aedd19b8ec7402'});
 const auth=getAuth(app),db=getFirestore(app),lab=window.labBridge;const teacherParam=new URLSearchParams(location.search).get('teacher')||window.hubTeacher||null;const teacherId=teacherParam&&/^[A-Za-z0-9_-]{1,128}$/.test(teacherParam)?teacherParam:null;
 const bar=document.createElement('section');bar.style.cssText='padding:12px 20px;background:#eef2ff;color:#23346a;display:flex;gap:12px;flex-wrap:wrap;align-items:center;font:16px system-ui';
@@ -11,3 +12,4 @@ btn.onclick=async()=>{btn.disabled=true;try{if(auth.currentUser){ready=false;cle
 onAuthStateChanged(auth,async user=>{const myEpoch=++epoch;ready=false;clearTimeout(timer);last='';ref=null;if(!user){btn.textContent='Đăng nhập Google';status.textContent=teacherParam?'Đăng nhập để gửi kết quả về giáo viên đã giao bài.':'Chế độ khách: chỉ lưu trên trình duyệt.';return;}btn.textContent='Đăng xuất';status.textContent='Đang tải tiến độ…';try{if(teacherParam&&!teacherId)throw Error('Mã giáo viên không hợp lệ');const target=teacherId?doc(db,'teachers',teacherId,'results',user.uid+'_'+lab.lesson):doc(db,'users',user.uid,'lessons',String(lab.lesson));const saved=await getDoc(target);if(myEpoch!==epoch)return;lab.load(teacherId?user.uid+'-teacher-'+teacherId:user.uid,saved.exists()?saved.data():null);classInput.value=typeof saved.data()?.studentClass==='string'?saved.data().studentClass:'';classInput.hidden=!!teacherId;classSave.hidden=!!teacherId;ref=target;ready=true;status.textContent=teacherId&&!window.hubStudent?'Nhập STT và lớp để đồng bộ kết quả.':'Đã đăng nhập: '+user.displayName;window.cloudSave();}catch(e){if(myEpoch===epoch)status.textContent='Không tải được tiến độ: '+(e.code||e.message);}});
 
 window.addEventListener('hub-student-ready',()=>{if(ready)window.cloudSave();});
+}
