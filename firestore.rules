@@ -77,11 +77,21 @@ service cloud.firestore {
         && (!('studentName' in request.resource.data) || request.resource.data.studentName == request.auth.token.name);
     }
     match /assignments/{code} {
+      function validSchedule(d) {
+        return (!('opensAt' in d) || d.opensAt == null || d.opensAt is timestamp)
+          && (!('dueAt' in d) || d.dueAt == null || d.dueAt is timestamp)
+          && (!('opensAt' in d) || d.opensAt == null || !('dueAt' in d) || d.dueAt == null || d.opensAt < d.dueAt);
+      }
+      function withinSchedule(d) {
+        return (!('opensAt' in d) || d.opensAt == null || request.time >= d.opensAt)
+          && (!('dueAt' in d) || d.dueAt == null || request.time < d.dueAt);
+      }
       function owner() { return request.auth != null && isTeacher() && resource.data.teacherUid == request.auth.uid; }
       allow get: if request.auth != null && (resource.data.active == true || owner());
       allow list: if owner();
       allow create: if isTeacher() && code.matches('[A-F0-9]{16}')
-        && request.resource.data.keys().hasOnly(['teacherUid','className','size','lesson','active','createdAt','resourceId','resourceTitle'])
+        && request.resource.data.keys().hasOnly(['teacherUid','className','size','lesson','active','createdAt','resourceId','resourceTitle','opensAt','dueAt'])
+        && validSchedule(request.resource.data)
         && request.resource.data.teacherUid == request.auth.uid
         && request.resource.data.className is string
         && request.resource.data.className.matches('[A-Z0-9 -]{1,24}')
@@ -92,11 +102,11 @@ service cloud.firestore {
           && get(/databases/$(database)/documents/resources/$(request.resource.data.resourceId)).data.published == true
           && request.resource.data.resourceTitle == get(/databases/$(database)/documents/resources/$(request.resource.data.resourceId)).data.title)) && request.resource.data.active == true
         && request.resource.data.createdAt == request.time;
-      allow update: if owner() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active']) && request.resource.data.active is bool;
+      allow update: if owner() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active','opensAt','dueAt']) && request.resource.data.active is bool && validSchedule(request.resource.data);
       match /students/{stt} {
         function task() { return get(/databases/$(database)/documents/assignments/$(code)).data; }
         function taskOwner() { return request.auth != null && isTeacher() && task().teacherUid == request.auth.uid; }
-        function openTask() { return request.auth != null && task().active == true && activeTeacher(task().teacherUid); }
+        function openTask() { return request.auth != null && task().active == true && withinSchedule(task()) && activeTeacher(task().teacherUid); }
         function ownRecord() { return request.auth != null && resource.data.studentUid == request.auth.uid; }
         function validProgress() {
           let d = request.resource.data;
@@ -116,7 +126,7 @@ service cloud.firestore {
             && d.lastSaved is string && d.lastSaved.size() <= 40
             && (task().lesson != 0 || (d.completed.size() == 0 && d.score == 0 && d.bestScore == null && d.attempts <= 1));
         }
-        allow get: if taskOwner() || ownRecord() || (openTask() && !exists(/databases/$(database)/documents/assignments/$(code)/students/$(stt)));
+        allow get: if taskOwner() || (openTask() && !exists(/databases/$(database)/documents/assignments/$(code)/students/$(stt))) || ownRecord();
         allow list: if taskOwner();
         allow create: if openTask() && validProgress();
         allow update: if openTask() && ownRecord() && validProgress() && request.resource.data.studentNumber == resource.data.studentNumber;
