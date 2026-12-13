@@ -38,6 +38,10 @@ service cloud.firestore {
       allow list: if request.auth != null && request.auth.uid == tid && isTeacher();
       allow create, update: if request.auth != null && activeTeacher(tid)
         && request.resource.data.studentUid == request.auth.uid
+        && request.resource.data.studentNumber is int
+        && request.resource.data.studentNumber >= 1 && request.resource.data.studentNumber <= 999
+        && request.resource.data.studentClass is string
+        && request.resource.data.studentClass.matches('[A-Z0-9 -]{1,24}')
         && request.resource.data.lesson in [24,25]
         && ((request.resource.data.lesson == 24 && rid == request.auth.uid + '_24')
           || (request.resource.data.lesson == 25 && rid == request.auth.uid + '_25'))
