@@ -25,6 +25,16 @@ service cloud.firestore {
         && request.resource.data.updatedBy == request.auth.uid
         && request.resource.data.updatedAt == request.time;
       allow delete: if isTeacher() && resource.data.updatedBy == request.auth.uid;
+      match /versions/{vid} {
+        function parentResource() { return get(/databases/$(database)/documents/resources/$(id)).data; }
+        function resourceOwner() { return isTeacher() && parentResource().updatedBy == request.auth.uid; }
+        allow read: if resourceOwner();
+        allow create: if resourceOwner()
+          && request.resource.data.keys().hasOnly(['snapshot','archivedAt'])
+          && request.resource.data.keys().hasAll(['snapshot','archivedAt'])
+          && request.resource.data.snapshot == parentResource()
+          && request.resource.data.archivedAt == request.time;
+      }
     }
     match /teachers/{uid} {
       allow get: if request.auth != null && request.auth.uid == uid;
