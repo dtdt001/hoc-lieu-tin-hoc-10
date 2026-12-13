@@ -1,7 +1,7 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-if(new URLSearchParams(location.search).has('assignment')){import('./assignment-cloud.js?v=1');}else{
+if(new URLSearchParams(location.search).has('assignment')){import('./assignment-cloud.js?v=2');}else{
 const app=initializeApp({apiKey:'AIzaSyBiOgF0o97NPdDBcI7gSkFb-PtTbPNrR-0',authDomain:'hoclieutinhoc10.firebaseapp.com',projectId:'hoclieutinhoc10',storageBucket:'hoclieutinhoc10.firebasestorage.app',messagingSenderId:'265998520871',appId:'1:265998520871:web:7989ca66aedd19b8ec7402'});
 const auth=getAuth(app),db=getFirestore(app),lab=window.labBridge;const teacherParam=new URLSearchParams(location.search).get('teacher')||window.hubTeacher||null;const teacherId=teacherParam&&/^[A-Za-z0-9_-]{1,128}$/.test(teacherParam)?teacherParam:null;
 const bar=document.createElement('section');bar.style.cssText='padding:12px 20px;background:#eef2ff;color:#23346a;display:flex;gap:12px;flex-wrap:wrap;align-items:center;font:16px system-ui';
