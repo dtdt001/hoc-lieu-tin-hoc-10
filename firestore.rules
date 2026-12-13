@@ -54,7 +54,8 @@ service cloud.firestore {
       allow read: if request.auth != null && request.auth.uid == tid && isTeacher();
       allow create, update: if request.auth != null && request.auth.uid == tid && isTeacher()
         && classId.matches('[A-Z0-9 -]{1,24}')
-        && request.resource.data.keys().hasOnly(['size'])
+        && request.resource.data.keys().hasOnly(['size','roster'])
+        && (!('roster' in request.resource.data) || (request.resource.data.roster is map && request.resource.data.roster.size() <= request.resource.data.size))
         && request.resource.data.size is int
         && request.resource.data.size >= 1 && request.resource.data.size <= 999;
     }
