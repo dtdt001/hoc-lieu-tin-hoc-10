@@ -32,6 +32,14 @@ service cloud.firestore {
       return exists(/databases/$(database)/documents/teachers/$(tid))
         && get(/databases/$(database)/documents/teachers/$(tid)).data.active == true;
     }
+    match /teachers/{tid}/classes/{classId} {
+      allow read: if request.auth != null && request.auth.uid == tid && isTeacher();
+      allow create, update: if request.auth != null && request.auth.uid == tid && isTeacher()
+        && classId.matches('[A-Z0-9 -]{1,24}')
+        && request.resource.data.keys().hasOnly(['size'])
+        && request.resource.data.size is int
+        && request.resource.data.size >= 1 && request.resource.data.size <= 999;
+    }
     match /teachers/{tid}/results/{rid} {
       allow get: if request.auth != null && ((request.auth.uid == tid && isTeacher())
         || (activeTeacher(tid) && rid in [request.auth.uid + '_24', request.auth.uid + '_25']));
