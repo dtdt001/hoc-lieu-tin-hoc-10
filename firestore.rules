@@ -131,7 +131,7 @@ service cloud.firestore {
         function ownRecord() { return request.auth != null && resource.data.studentUid == request.auth.uid && permitted(); }
         function validProgress() {
           let d = request.resource.data;
-          return d.keys().hasOnly(['studentUid','studentNumber','studentClass','studentName','version','lesson','page','qi','answers','completed','bestScore','attempts','score','lastSaved'])
+          return d.keys().hasOnly(['studentUid','studentNumber','studentClass','studentName','version','lesson','page','qi','answers','completed','bestScore','attempts','score','lastSaved','hubProgress','hubScore','hubDone'])
             && d.studentUid == request.auth.uid && d.studentClass == task().className
             && d.studentNumber is int && d.studentNumber >= 1 && d.studentNumber <= task().size
             && stt == string(d.studentNumber)
@@ -145,7 +145,12 @@ service cloud.firestore {
             && d.answers is map && d.answers.size() <= 100
             && (d.bestScore == null || (d.bestScore is int && d.bestScore >= 0 && d.bestScore <= 10))
             && d.lastSaved is string && d.lastSaved.size() <= 40
-            && (task().lesson != 0 || (d.completed.size() == 0 && d.score == 0 && d.bestScore == null && d.attempts <= 1));
+            && (task().lesson != 0 || (d.completed.size() == 0 && d.score == 0 && d.bestScore == null && d.attempts <= 1))
+            && ((!('hubProgress' in d) && !('hubScore' in d) && !('hubDone' in d)) ||
+              (task().lesson == 0 && d.keys().hasAll(['hubProgress','hubScore','hubDone'])
+              && d.hubProgress is int && d.hubProgress >= 0 && d.hubProgress <= 100
+              && (d.hubScore == null || (d.hubScore is int && d.hubScore >= 0 && d.hubScore <= 100))
+              && d.hubDone is bool && (!d.hubDone || d.hubProgress == 100)));
         }
         allow get: if taskOwner() || (openTask() && permitted() && (!exists(/databases/$(database)/documents/assignments/$(code)/students/$(stt)) || verified(stt))) || ownRecord();
         allow list: if taskOwner();
