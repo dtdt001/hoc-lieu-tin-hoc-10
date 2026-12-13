@@ -10,11 +10,11 @@ Kho học liệu mở rộng cho các khối 10, 11, 12. Học liệu hiện có
 
 ## Kho học liệu công khai
 
-Trang chủ hỗ trợ tìm kiếm và lọc học liệu theo khối lớp. Giáo viên được cấp quyền có thể thêm, sửa, ẩn hoặc xóa học liệu bổ sung qua **[Quản lý kho học liệu](https://dtdt001.github.io/hoc-lieu-tin-hoc-10/library-admin.html)**. Hỗ trợ liên kết HTTPS và HTML độc lập tối đa 350 KB; HTML được lưu trong Firestore, hiển thị trong iframe cách ly. Không tải dữ liệu học sinh lên kho công khai. Cần áp dụng Firestore Rules mới để bật tính năng. Học liệu bổ sung chưa tự tích hợp chấm điểm và đồng bộ tiến độ Informatics Hub.
+Trang chủ hỗ trợ tìm kiếm và lọc học liệu theo khối lớp. Giáo viên được cấp quyền có thể thêm, sửa, ẩn hoặc xóa học liệu bổ sung qua **[Quản lý kho học liệu](https://dtdt001.github.io/hoc-lieu-tin-hoc-10/library-admin.html)**. Hỗ trợ liên kết HTTPS và HTML độc lập tối đa 350 KB; HTML được lưu trong Firestore, hiển thị trong iframe cách ly. Không tải dữ liệu học sinh lên kho công khai. Cần áp dụng Firestore Rules mới để bật tính năng. HTML tương thích chuẩn Hub v1 có thể gửi điểm và tiến độ; HTML thường và liên kết dùng tự báo hoàn thành.
 
-## QR giao học liệu theo giáo viên
+## Giao học liệu theo lớp
 
-Mỗi tài khoản giáo viên đã được cấp quyền có một QR và liên kết cố định tại [Không gian giáo viên](https://dtdt001.github.io/hoc-lieu-tin-hoc-10/teacher.html). Học sinh mở liên kết có tham số teacher, đăng nhập Google và học Bài 24 hoặc 25; kết quả được lưu riêng tại teachers/{teacherUID}/results/{studentUID}_{lesson}. Giáo viên chỉ đọc kết quả của mình. Học liệu bổ sung chưa tích hợp chấm điểm; tiến độ cũ không tự gán cho giáo viên. Cần áp dụng Rules mới và kiểm thử thực tế.
+Giáo viên tạo lớp và lượt giao, học sinh nhập mã lượt giao, lớp, STT và mã cá nhân nếu đã được cấp. Không cần Google cho học sinh (Firebase Anonymous). Kết quả nằm ở `assignments/{code}/students/{stt}`. Giáo viên xem theo lớp, lượt giao và ma trận tiến độ.
 
 ## Truy cập nhanh
 
@@ -39,13 +39,13 @@ Mỗi tài khoản giáo viên đã được cấp quyền có một QR và liê
 - Hai học liệu độc lập, có liên kết chuyển bài, giao diện thích ứng máy tính và điện thoại.
 - Mô phỏng trực quan, câu hỏi dự đoán, bài tập, phản hồi và tự đánh giá.
 - Tính điểm, lưu tiến độ trên trình duyệt, xuất/nhập tệp tiến độ JSON.
-- Đăng nhập Google và đồng bộ kết quả qua Firebase khi đã cấu hình đầy đủ.
+- Giáo viên đăng nhập Google; học sinh dùng xác thực Anonymous và mã tham gia.
 - Trang giáo viên: thống kê, tìm kiếm, lọc theo lớp/bài/trạng thái và xuất CSV.
 - Bản HTML ngoại tuyến độc lập, không cần cài đặt phần mềm.
 
 ## Hướng dẫn sử dụng
 
-**Học sinh:** Mở liên kết bài học, đăng nhập Google nếu muốn đồng bộ, nhập lớp, khám phá các trạm và hoàn thành bài tự đánh giá. Nếu học ngoại tuyến, tải HTML về máy, mở bằng trình duyệt và xuất tiến độ JSON để sao lưu. Khi học trực tuyến trở lại, đăng nhập rồi nhập tệp tiến độ.
+****Học sinh:** Vào join.html, nhập mã lượt giao, lớp, STT và mã cá nhân nếu có. Tự học ngoài lượt giao lưu cục bộ.n kết bài học, đăng nhập Google nếu muốn đồng bộ, nhập lớp, khám phá các trạm và hoàn thành bài tự đánh giá. Nếu học ngoại tuyến, tải HTML về máy, mở bằng trình duyệt và xuất tiến độ JSON để sao lưu. Khi học trực tuyến trở lại, đăng nhập rồi nhập tệp tiến độ.
 
 **Giáo viên:** Mở không gian giáo viên, đăng nhập bằng tài khoản đã được cấp quyền, làm mới dữ liệu, lọc kết quả và xuất CSV. Chỉ tài khoản được cấp quyền mới có thể đọc kết quả của học sinh.
 
@@ -74,15 +74,28 @@ hoc-lieu-tin-hoc-10/
 - [Firestore Rules – Mã nguồn](https://github.com/dtdt001/hoc-lieu-tin-hoc-10/blob/main/firestore.rules)
 - [Firestore Rules – Console](https://console.firebase.google.com/project/hoclieutinhoc10/firestore/rules)
 
-Để triển khai, sử dụng GitHub Pages từ nhánh `main`, thư mục gốc. Bật đăng nhập Google, thêm tên miền `dtdt001.github.io` vào Authorized domains, tạo Firestore và áp dụng `firestore.rules`. Cấp quyền giáo viên bằng document `teachers/{UID}` với trường `active` kiểu boolean, giá trị `true`, trong Firebase Console. Không công khai dữ liệu học sinh hoặc khóa tài khoản dịch vụ.
+Để triển khai, sử dụng GitHub Pages từ nhánh `main`, thư mục gốc. Bật đăng nhập Google và Anonymous, thêm tên miền `dtdt001.github.io` vào Authorized domains, tạo Firestore và áp dụng `firestore.rules`. Giáo viên có thể tự đăng ký bằng Google; không xác minh nghề nghiệp thực tế. Không công khai dữ liệu học sinh hoặc khóa tài khoản dịch vụ.
 
 ## Phạm vi và lưu ý
 
 - Mô phỏng lệnh Python, không phải trình thông dịch Python đầy đủ.
 - Điểm là kết quả tự đánh giá phía trình duyệt, không dùng làm điểm kiểm tra chính thức.
-- Lớp học do học sinh tự nhập; chưa có danh sách lớp được xác thực.
+- Giáo viên quản lý sĩ số, danh sách tên và tùy chọn mã cá nhân.
 - Bản ngoại tuyến không tự đồng bộ Firebase; lưu cục bộ phụ thuộc trình duyệt.
 - Các tính năng trực tuyến cần kiểm thử đăng nhập, phân quyền, lưu và đọc dữ liệu thực tế sau cấu hình.
 
 ---
 Informatics Hub · Kho học liệu số Tin học THPT
+
+## Chuẩn HTML Hub v1
+
+Tải [hub-demo.html](hub-demo.html) làm mẫu rồi đăng tải như học liệu HTML độc lập. Khi có lượt giao, trang cha nhận thông điệp từ iframe cách ly:
+
+```js
+window.parent.postMessage({type:'INFORMATICS_HUB_PROGRESS',version:1,progress:50,score:75,done:false},'*');
+```
+
+- progress: số nguyên 0–100; score: số nguyên 0–100 hoặc null; done: boolean, true chỉ khi progress=100.
+- Trang cha gửi INFORMATICS_HUB_INIT kèm version, progress, score, done khi tải; học liệu tự phục hồi trạng thái tương ứng. INFORMATICS_HUB_SAVED xác nhận sau khi Firestore lưu thành công.
+- Chỉ nhận thông điệp từ iframe học liệu hiện tại. Không gửi mã cá nhân, UID, Firebase config hoặc thông tin học sinh vào iframe. HTML phải độc lập, không yêu cầu mạng ngoài.
+- Đây là điểm tự đánh giá phía máy khách, không dùng làm điểm thi chính thức. Không tự chuyển đổi học liệu cũ. Cần Publish Rules mới và kiểm thử thực tế.
