@@ -75,6 +75,48 @@ service cloud.firestore {
         && (!('studentClass' in request.resource.data) || (request.resource.data.studentClass is string && request.resource.data.studentClass.size() <= 24))
         && (!('studentName' in request.resource.data) || request.resource.data.studentName == request.auth.token.name);
     }
+    match /assignments/{code} {
+      function owner() { return request.auth != null && isTeacher() && resource.data.teacherUid == request.auth.uid; }
+      allow get: if request.auth != null && (resource.data.active == true || owner());
+      allow list: if owner();
+      allow create: if isTeacher() && code.matches('[A-F0-9]{16}')
+        && request.resource.data.keys().hasOnly(['teacherUid','className','size','lesson','active','createdAt'])
+        && request.resource.data.teacherUid == request.auth.uid
+        && request.resource.data.className is string
+        && request.resource.data.className.matches('[A-Z0-9 -]{1,24}')
+        && request.resource.data.size is int && request.resource.data.size >= 1 && request.resource.data.size <= 999
+        && get(/databases/$(database)/documents/teachers/$(request.auth.uid)/classes/$(request.resource.data.className)).data.size == request.resource.data.size
+        && request.resource.data.lesson in [24,25] && request.resource.data.active == true
+        && request.resource.data.createdAt == request.time;
+      allow update: if owner() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active']) && request.resource.data.active is bool;
+      match /students/{stt} {
+        function task() { return get(/databases/$(database)/documents/assignments/$(code)).data; }
+        function taskOwner() { return request.auth != null && isTeacher() && task().teacherUid == request.auth.uid; }
+        function openTask() { return request.auth != null && task().active == true && activeTeacher(task().teacherUid); }
+        function ownRecord() { return request.auth != null && resource.data.studentUid == request.auth.uid; }
+        function validProgress() {
+          let d = request.resource.data;
+          return d.keys().hasOnly(['studentUid','studentNumber','studentClass','studentName','version','lesson','page','qi','answers','completed','bestScore','attempts','score','lastSaved'])
+            && d.studentUid == request.auth.uid && d.studentClass == task().className
+            && d.studentNumber is int && d.studentNumber >= 1 && d.studentNumber <= task().size
+            && stt == string(d.studentNumber)
+            && d.studentName is string && (d.studentName == '' || d.studentName == request.auth.token.name)
+            && d.version == 3 && d.lesson == task().lesson
+            && d.completed is list && d.completed.size() <= 9 && d.completed.hasOnly([0,1,2,3,4,5,6,7,8])
+            && d.score is int && d.score >= 0 && d.score <= 10
+            && d.attempts is int && d.attempts >= 0
+            && d.page is int && d.page >= 0 && d.page <= 8
+            && d.qi is int && d.qi >= 0 && d.qi <= 99
+            && d.answers is map && d.answers.size() <= 100
+            && (d.bestScore == null || (d.bestScore is int && d.bestScore >= 0 && d.bestScore <= 10))
+            && d.lastSaved is string && d.lastSaved.size() <= 40;
+        }
+        allow get: if taskOwner() || ownRecord() || (openTask() && !exists(/databases/$(database)/documents/assignments/$(code)/students/$(stt)));
+        allow list: if taskOwner();
+        allow create: if openTask() && validProgress();
+        allow update: if openTask() && ownRecord() && validProgress() && request.resource.data.studentNumber == resource.data.studentNumber;
+      }
+    }
     match /users/{uid}/lessons/{lesson} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
