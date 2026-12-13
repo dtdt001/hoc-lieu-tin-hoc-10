@@ -32,6 +32,17 @@ service cloud.firestore {
       return exists(/databases/$(database)/documents/teachers/$(tid))
         && get(/databases/$(database)/documents/teachers/$(tid)).data.active == true;
     }
+    match /teachers/{tid}/profile/{profileId} {
+      allow get: if request.auth != null && request.auth.uid == tid && isTeacher() && profileId == 'main';
+      allow create, update: if request.auth != null && request.auth.uid == tid && isTeacher() && profileId == 'main'
+        && request.resource.data.keys().hasAll(['fullName','school','subject','title','updatedAt'])
+        && request.resource.data.keys().hasOnly(['fullName','school','subject','title','updatedAt'])
+        && request.resource.data.fullName is string && request.resource.data.fullName.size() > 0 && request.resource.data.fullName.size() <= 120
+        && request.resource.data.school is string && request.resource.data.school.size() <= 160
+        && request.resource.data.subject is string && request.resource.data.subject.size() <= 80
+        && request.resource.data.title in ['', 'Thầy', 'Cô']
+        && request.resource.data.updatedAt == request.time;
+    }
     match /teachers/{tid}/classes/{classId} {
       allow read: if request.auth != null && request.auth.uid == tid && isTeacher();
       allow create, update: if request.auth != null && request.auth.uid == tid && isTeacher()
