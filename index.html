@@ -1,57 +1,96 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Informatics Hub – Kho học liệu Tin học</title>
-  <link rel="stylesheet" href="theme.css?v=5">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informatics Hub – Kho học liệu Tin học</title>
+<link rel="stylesheet" href="theme.css?v=5">
+<link rel="stylesheet" href="home.css?v=1">
 </head>
-<body class="catalog">
-  <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>Informatics Hub<small>Kho học liệu Tin học</small></span></a>
-    <nav aria-label="Điều hướng chính">
-      <a href="index.html" aria-current="page">Học liệu</a>
-      <a href="teacher.html">Kết quả học tập</a>
-      <a href="library-admin.html">Quản lý học liệu</a>
-      <a class="primary nav-add" href="library-admin.html#form">+ Thêm học liệu</a>
-    </nav>
-  </header>
-  <main>
-    <section class="hero catalog-hero">
-      <div>
-        <small>KHO HỌC LIỆU · TIN HỌC THPT</small>
-        <h1>Kho học liệu Tin học</h1>
-        <p>Học liệu dùng để ôn tập, thực hành và tự học. Các em có thể mở bài trực tiếp trên trình duyệt hoặc tải về máy để sử dụng khi cần.</p>
+<body class="catalog home-refresh">
+<header class="site-header">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>Informatics Hub<small>Kho học liệu Tin học</small></span></a>
+<nav aria-label="Điều hướng chính"><a href="index.html" aria-current="page">Học liệu</a><a href="teacher.html">Kết quả học tập</a><a href="library-admin.html">Quản lý học liệu</a><a class="primary nav-add" href="library-admin.html#form">+ Thêm học liệu</a></nav>
+</header>
+<main>
+  <section class="hero catalog-hero" aria-labelledby="homeTitle">
+    <div class="hero-copy">
+      <p class="hero-kicker">Tin học THPT</p>
+      <h1 id="homeTitle">Kho học liệu<br> <span>Tin học</span></h1>
+      <p>Khám phá kiến thức, thử nghiệm với Python và luyện tập theo tốc độ của mình. Học ngay trên trình duyệt hoặc tải học liệu về máy.</p>
+      <div class="hero-actions"><a class="hero-primary" href="#lessonSection">Khám phá học liệu <span aria-hidden="true">→</span></a><a class="hero-secondary" href="join.html">Nhập mã tham gia</a></div>
+    </div>
+    <div class="hero-demo">
+      <div class="demo-window">
+        <div class="demo-toolbar"><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>Python · Thử nhanh</span></div>
+        <div class="demo-code"><span class="prompt">&gt;&gt;&gt;</span> s = <span class="demo-str">"HOC TIN"</span></div>
+        <div class="demo-chars" id="heroChars" aria-label="Bấm kí tự để truy cập theo chỉ số">
+          <button type="button" data-i="0" aria-pressed="false" aria-label="Kí tự H, chỉ số 0"><small>0</small><b>H</b></button><button type="button" data-i="1" aria-pressed="false" aria-label="Kí tự O, chỉ số 1"><small>1</small><b>O</b></button><button type="button" data-i="2" aria-pressed="false" aria-label="Kí tự C, chỉ số 2"><small>2</small><b>C</b></button><button type="button" data-i="3" aria-pressed="false" aria-label="Dấu cách, chỉ số 3"><small>3</small><b>␣</b></button><button type="button" data-i="4" class="active" aria-pressed="true" aria-label="Kí tự T, chỉ số 4"><small>4</small><b>T</b></button><button type="button" data-i="5" aria-pressed="false" aria-label="Kí tự I, chỉ số 5"><small>5</small><b>I</b></button><button type="button" data-i="6" aria-pressed="false" aria-label="Kí tự N, chỉ số 6"><small>6</small><b>N</b></button>
+        </div>
+        <div class="demo-result" role="status"><code id="heroCommand">s[4]</code><span aria-hidden="true">→</span><output id="heroValue">"T"</output></div>
+        <p>Bấm một ô để xem Python trả về kí tự nào.</p>
       </div>
-      
-    </section>
-    <div class="catalog-quick"><a class="primary" href="join.html">Nhập mã tham gia</a><a href="library-admin.html#form">+ Thêm học liệu</a><a href="teacher.html#overview">Không gian giáo viên</a></div><section class="catalog-search" aria-label="Tìm và lọc học liệu">
+    </div>
+  </section>
+  <section id="lessonSection" class="library-section" aria-labelledby="lessonHeading">
+    <div class="section-heading library-heading"><div><h2 id="lessonHeading">Bài học tương tác</h2><p>Chọn học liệu phù hợp với em.</p></div><div class="teacher-shortcuts"><a href="library-admin.html#form">+ Thêm học liệu</a><a href="teacher.html#overview">Không gian giáo viên</a></div></div>
+    <div class="catalog-search" aria-label="Tìm và lọc học liệu">
       <div><label for="librarySearch">Tìm học liệu</label><input id="librarySearch" type="search" placeholder="Nhập tên bài hoặc chủ đề"></div>
       <div><label for="libraryGrade">Khối lớp</label><select id="libraryGrade"><option value="">Tất cả khối</option><option value="10">Lớp 10</option><option value="11">Lớp 11</option><option value="12">Lớp 12</option><option value="Khác">Khác</option></select></div>
+      <button id="clearFilters" type="button" class="clear-filters" hidden>Xóa bộ lọc</button>
       <p id="libraryStatus" role="status">Đang tải danh sách học liệu…</p>
-    </section>
-    <div class="section-heading"><h2>Học liệu hiện có</h2><span>Học liệu gốc · Tin học 10</span></div>
-    <div class="grid">
-      <article class="lesson" data-base="0">
-        <div class="lesson-top"><span class="lesson-number">24</span><div><div class="eyebrow">Lớp 10 · Bài 24</div><h2>Xâu kí tự</h2></div></div>
-        <div class="art string-art" aria-label="Minh họa chỉ số của xâu PYTHON"><div><small>0</small><span>P</span></div><div><small>1</small><span>Y</span></div><div><small>2</small><span class="selected">T</span></div><div><small>3</small><span>H</span></div><div><small>4</small><span>O</span></div><div><small>5</small><span>N</span></div></div>
-        <p>Khái niệm xâu, độ dài, chỉ số kí tự, duyệt xâu và toán tử <code>in</code>.</p>
-        <div class="actions"><a class="primary" href="Hoc_lieu_Bai24.html">Mở học liệu</a><a href="offline/Bai24.html" download="InformaticsHub_Bai24.html">Tải HTML</a></div>
+    </div>
+    <div class="section-heading subheading"><h2>Học liệu hiện có</h2><span>Học liệu gốc · Tin học 10</span></div>
+    <div class="grid" id="baseResources">
+      <article class="lesson lesson-purple" data-base="0">
+        <div class="lesson-top"><span class="lesson-number">24</span><div><div class="eyebrow">Tin học 10</div><h2>Xâu kí tự</h2></div></div>
+        <div class="art string-art" aria-label="Minh họa chỉ số của xâu PYTHON, chọn chỉ số 2 được T">
+          <div class="art-title">Truy cập kí tự trong xâu</div>
+          <div class="article-tiles"><div><small>0</small><span>P</span></div><div><small>1</small><span>Y</span></div><div><small>2</small><span class="selected">T</span></div><div><small>3</small><span>H</span></div><div><small>4</small><span>O</span></div><div><small>5</small><span>N</span></div></div>
+          <div class="art-equation"><code>s[2]</code><b aria-hidden="true">→</b><strong>"T"</strong></div>
+        </div>
+        <p>Khám phá khái niệm xâu, độ dài, chỉ số kí tự, duyệt xâu và toán tử <code>in</code>.</p>
+        <div class="actions"><a class="primary" href="Hoc_lieu_Bai24.html">Mở học liệu <span aria-hidden="true">→</span></a><a href="offline/Bai24.html" download="InformaticsHub_Bai24.html">Tải HTML</a></div>
       </article>
-      <article class="lesson green" data-base="1">
-        <div class="lesson-top"><span class="lesson-number">25</span><div><div class="eyebrow">Lớp 10 · Bài 25</div><h2>Một số lệnh làm việc với xâu kí tự</h2></div></div>
-        <div class="art split-art" aria-label="Minh họa tách xâu"><code>A,B,C</code><span class="split-label">split(",")</span><div><span>A</span><span>B</span><span>C</span></div></div>
-        <p>Thực hành tìm kiếm, tách và nối xâu với <code>find()</code>, <code>split()</code> và <code>join()</code>.</p>
-        <div class="actions"><a class="primary" href="Hoc_lieu_Bai25.html">Mở học liệu</a><a href="offline/Bai25.html" download="InformaticsHub_Bai25.html">Tải HTML</a></div>
+      <article class="lesson lesson-teal green" data-base="1">
+        <div class="lesson-top"><span class="lesson-number">25</span><div><div class="eyebrow">Tin học 10</div><h2>Một số lệnh làm việc với xâu kí tự</h2></div></div>
+        <div class="art split-art" aria-label="Minh họa tách xâu A dấu phẩy B dấu phẩy C bằng split">
+          <div class="art-title">Từ xâu đến danh sách</div>
+          <div class="split-source"><span>A</span><span class="separator">,</span><span>B</span><span class="separator">,</span><span>C</span></div>
+          <div class="split-arrow"><code>split(",")</code><b aria-hidden="true">↓</b></div>
+          <div class="split-list"><span>"A"</span><span>"B"</span><span>"C"</span></div>
+        </div>
+        <p>Thử nghiệm tìm kiếm, tách và nối xâu với <code>find()</code>, <code>split()</code> và <code>join()</code>.</p>
+        <div class="actions"><a class="primary" href="Hoc_lieu_Bai25.html">Mở học liệu <span aria-hidden="true">→</span></a><a href="offline/Bai25.html" download="InformaticsHub_Bai25.html">Tải HTML</a></div>
       </article>
     </div>
-    <div class="section-heading"><h2>Học liệu bổ sung</h2><a href="library-admin.html#form">Thêm học liệu mới</a></div>
+    <div class="empty-state" id="baseEmpty" hidden>Không có bài học gốc phù hợp với bộ lọc.</div>
+    <div class="section-heading extras-heading"><h2>Học liệu bổ sung</h2><a href="library-admin.html#form">Thêm học liệu mới</a></div>
     <p id="libraryCount" class="muted"></p>
     <div class="grid" id="extraResources"></div>
-    <section class="usage"><h2>Lưu ý khi sử dụng</h2><div><strong>Học trực tuyến</strong><p>Tự học lưu tiến độ trên trình duyệt. Để gửi kết quả cho giáo viên, quét QR hoặc nhập mã tham gia, lớp và STT. Không cần đăng nhập Google.</p></div><div><strong>Học ngoại tuyến</strong><p>Tải tệp HTML và mở bằng trình duyệt. Có thể xuất tệp tiến độ JSON để sao lưu, sau đó nhập lại khi học trực tuyến.</p></div><p class="muted">HTML tương thích Hub v1 hỗ trợ đồng bộ tiến độ và điểm; HTML thường và liên kết dùng tự báo hoàn thành. Kết quả tự đánh giá chỉ dùng để tham khảo.</p></section>
-  </main>
-  <footer><strong>Informatics Hub</strong><span>Học liệu phục vụ dạy và học môn Tin học.</span></footer>
-  <script src="teacher-context.js?v=8"></script><script src="hub-nav.js?v=8"></script>
-  <script type="module" src="library.js?v=4"></script>
+  </section>
+  <section class="usage"><h2>Hướng dẫn sử dụng</h2><div class="usage-grid"><article class="usage-card online"><div class="usage-symbol" aria-hidden="true">▶</div><div><h3>Học trực tuyến</h3><p>Tự học lưu tiến độ trên trình duyệt. Để gửi kết quả cho giáo viên, quét QR hoặc nhập mã tham gia, lớp và STT. Không cần đăng nhập Google.</p><a href="join.html">Nhập mã tham gia →</a></div></article><article class="usage-card offline"><div class="usage-symbol" aria-hidden="true">↓</div><div><h3>Học ngoại tuyến</h3><p>Tải tệp HTML và mở bằng trình duyệt. Có thể xuất tệp tiến độ JSON để sao lưu, sau đó nhập lại khi học trực tuyến.</p></div></article></div><p class="muted usage-note">HTML tương thích Hub v1 hỗ trợ đồng bộ tiến độ và điểm; HTML thường và liên kết dùng tự báo hoàn thành. Kết quả tự đánh giá chỉ dùng để tham khảo.</p></section>
+</main>
+<footer><strong>Informatics Hub</strong><span>Học liệu phục vụ dạy và học môn Tin học.</span></footer>
+<script src="teacher-context.js?v=8"></script><script src="hub-nav.js?v=8"></script>
+<script type="module" src="library.js?v=4"></script>
+<script>
+(()=> {
+  const $=id=>document.getElementById(id), s='HOC TIN';
+  $('heroChars').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-i]');if(!b)return;const i=Number(b.dataset.i);if(!Number.isInteger(i)||i<0||i>=s.length)return;
+    for(const x of $('heroChars').querySelectorAll('button')){const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));}
+    $('heroCommand').textContent='s['+i+']';$('heroValue').textContent=JSON.stringify(s[i]);
+  });
+  const input=$('librarySearch'), grade=$('libraryGrade'), reset=$('clearFilters');
+  function showFilterState(){reset.hidden=!(input.value.trim()||grade.value);$('baseEmpty').hidden=Array.from($('baseResources').querySelectorAll('[data-base]')).some(x=>!x.hidden);}
+  const bases=['Bài 24 – Xâu kí tự Bài 24 Khám phá chỉ số, độ dài, duyệt xâu và toán tử in.','Bài 25 – Một số lệnh làm việc với xâu kí tự Bài 25 Thử nghiệm tìm kiếm, tách và nối xâu.'];
+  function filterBase(){const term=input.value.trim().toLocaleLowerCase('vi');for(const c of $('baseResources').querySelectorAll('[data-base]'))c.hidden=!!(grade.value&&grade.value!=='10')||!bases[Number(c.dataset.base)].toLocaleLowerCase('vi').includes(term);showFilterState();}
+  input.addEventListener('input',filterBase);grade.addEventListener('change',filterBase);
+  reset.addEventListener('click',()=>{input.value='';grade.value='';input.dispatchEvent(new Event('input',{bubbles:true}));grade.dispatchEvent(new Event('change',{bubbles:true}));input.focus();showFilterState()});
+  new MutationObserver(showFilterState).observe($('baseResources'),{subtree:true,attributes:true,attributeFilter:['hidden']});
+  showFilterState();
+})();
+</script>
 </body>
 </html>
