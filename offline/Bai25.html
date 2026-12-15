@@ -514,13 +514,13 @@ window.copyCode = id => {
   }else showToast('Trình duyệt không hỗ trợ sao chép nhanh.');
 };
 
-function renderTiles(arr, active=-1, matchStart=-1, matchEnd=-1){
+function renderTiles(arr, active=-1, matchStart=-1, matchEnd=-1, offset=0){
   if(!arr.length) return '<span style="color:#64748b;font-weight:600">(Xâu rỗng "")</span>';
   return '<div class="tiles-row">' + arr.map((c,i)=>{
     let cls = 'char-tile';
     if(i >= matchStart && i < matchEnd) cls += ' match';
     else if(i === active) cls += ' active';
-    return `<div class="${cls}"><small>${i}</small><span>${esc(c===' '?'␣':c)}</span></div>`;
+    return `<div class="${cls}"><small>${i+offset}</small><span>${esc(c===' '?'␣':c)}</span></div>`;
   }).join('') + '</div>';
 }
 
@@ -597,8 +597,8 @@ function renderWarmup(){
         ${codeBlock('c = "Trường Sơn"\nm = "Bước chân trên dải Trường Sơn"\nprint(c in m)      # True\nprint(m.find(c))   # 19')}
       </div>
       <div class="visual-box">
-        <div class="visual-caption">Tìm kiếm xâu con giống chức năng Ctrl + F</div>
-        ${renderTiles(chars('dải Trường Sơn'), -1, 4, 14)}
+        <div class="visual-caption">Tìm kiếm xâu con giống chức năng Ctrl + F<br><small>Đoạn cuối của xâu mẹ, từ chỉ số 15</small></div>
+        ${renderTiles(chars('dải Trường Sơn'), -1, 4, 14, 15)}
         <div style="font-size:14px;color:#334155;text-align:center">
           <b>in</b> trả về <code class="inline-code">True</code> · <b>find()</b> trả về chỉ số bắt đầu!
         </div>
